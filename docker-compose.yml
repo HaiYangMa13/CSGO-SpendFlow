@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  spendflow:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=file:/app/prisma/dev.db
+      - NEXTAUTH_URL=http://localhost:3000
+      - NEXTAUTH_SECRET=change-this-secret-in-production
+    volumes:
+      - ./prisma:/app/prisma
+    restart: unless-stopped
+
